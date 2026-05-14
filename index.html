@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Janwar AI Master</title>
+    <style>
+        body { background-color: #000; color: #ff0000; font-family: 'Courier New', Courier, monospace; text-align: center; padding: 20px; }
+        #status { font-size: 24px; border: 2px solid #ff0000; padding: 20px; margin-top: 50px; text-shadow: 0 0 10px #ff0000; }
+        .btn { background: none; border: 2px solid #ff0000; color: #ff0000; padding: 15px 30px; font-size: 20px; cursor: pointer; margin-top: 30px; border-radius: 10px; }
+        .btn:hover { background: #ff0000; color: #000; }
+    </style>
+</head>
+<body>
+    <h1>JANWAR AI SYSTEM</h1>
+    <div id="status">सिस्टम रेडी है, बॉस...</div>
+    <button class="btn" onclick="startJanwar()">एक्टिवेट करें</button>
+
+    <script>
+        const recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition)();
+        recognition.continuous = true;
+        recognition.lang = 'hi-IN';
+
+        function startJanwar() {
+            recognition.start();
+            document.getElementById('status').innerHTML = "Janwar सुन रहा है...";
+        }
+
+        recognition.onresult = function(event) {
+            const voice = event.results[event.results.length - 1][0].transcript.toLowerCase();
+            if(voice.includes("flashlight")) {
+                alert("फ्लैशलाइट कमांड एक्टिवेटेड!"); // APK बनने पर ये लाइट जलाएगा
+            }
+            document.getElementById('status').innerHTML = "आपने कहा: " + voice;
+        };
+    </script>
+</body>
+</html>
